@@ -1,45 +1,72 @@
 public class QuantityMeasurementApp {
 
-    // Inner class representing Feet measurement
+    // ---------------- FEET CLASS ----------------
     public static class Feet {
         private final double value;
 
-        // Constructor
         public Feet(double value) {
             this.value = value;
         }
 
-        // Getter (optional)
         public double getValue() {
             return value;
         }
 
-        // Override equals method
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
-
             if (obj == null || getClass() != obj.getClass()) return false;
 
             Feet other = (Feet) obj;
-
             return Double.compare(this.value, other.value) == 0;
-        }
-
-        // Override hashCode (good practice when equals is overridden)
-        @Override
-        public int hashCode() {
-            return Double.hashCode(value);
         }
     }
 
-    // Main method to test UC1
-    public static void main(String[] args) {
-        Feet length1 = new Feet(5.0);
-        Feet length2 = new Feet(5.0);
-        Feet length3 = new Feet(6.0);
+    // ---------------- INCHES CLASS ----------------
+    public static class Inches {
+        private final double value;
 
-        System.out.println("5ft == 5ft: " + length1.equals(length2)); // true
-        System.out.println("5ft == 6ft: " + length1.equals(length3)); // false
+        public Inches(double value) {
+            this.value = value;
+        }
+
+        public double getValue() {
+            return value;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+
+            Inches other = (Inches) obj;
+            return Double.compare(this.value, other.value) == 0;
+        }
+    }
+
+    // ---------------- FEET EQUALITY METHOD ----------------
+    public static boolean compareFeet(double v1, double v2) {
+        Feet f1 = new Feet(v1);
+        Feet f2 = new Feet(v2);
+        return f1.equals(f2);
+    }
+
+    // ---------------- INCHES EQUALITY METHOD ----------------
+    public static boolean compareInches(double v1, double v2) {
+        Inches i1 = new Inches(v1);
+        Inches i2 = new Inches(v2);
+        return i1.equals(i2);
+    }
+
+    // ---------------- MAIN METHOD ----------------
+    public static void main(String[] args) {
+
+        // Feet tests
+        System.out.println("Feet 1.0 == 1.0 : " + compareFeet(1.0, 1.0));   // true
+        System.out.println("Feet 1.0 == 2.0 : " + compareFeet(1.0, 2.0));   // false
+
+        // Inches tests
+        System.out.println("Inch 1.0 == 1.0 : " + compareInches(1.0, 1.0)); // true
+        System.out.println("Inch 1.0 == 2.0 : " + compareInches(1.0, 2.0)); // false
     }
 }
