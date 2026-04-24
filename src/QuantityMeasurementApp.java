@@ -4,7 +4,9 @@ public class QuantityMeasurementApp {
     public enum LengthUnit {
 
         FEET(1.0),
-        INCH(1.0 / 12.0);
+        INCH(1.0 / 12.0),
+        YARD(3.0),
+        CENTIMETER(0.0328084); // 1 cm = 0.0328084 feet
 
         private final double conversionFactorToFeet;
 
@@ -28,9 +30,9 @@ public class QuantityMeasurementApp {
             this.unit = unit;
         }
 
-        // Convert everything to base unit (FEET)
+        // Convert everything to FEET
         private double toFeet() {
-            return this.value * unit.getConversionFactor();
+            return value * unit.getConversionFactor();
         }
 
         @Override
@@ -50,19 +52,27 @@ public class QuantityMeasurementApp {
         }
     }
 
-    // ---------------- MAIN METHOD ----------------
+    // ---------------- MAIN METHOD (TEST CASES) ----------------
     public static void main(String[] args) {
 
-        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.FEET);
-        QuantityLength q2 = new QuantityLength(12.0, LengthUnit.INCH);
+        System.out.println("1 Yard == 3 Feet: " +
+                new QuantityLength(1.0, LengthUnit.YARD)
+                        .equals(new QuantityLength(3.0, LengthUnit.FEET))); // true
 
-        QuantityLength q3 = new QuantityLength(1.0, LengthUnit.INCH);
-        QuantityLength q4 = new QuantityLength(1.0, LengthUnit.INCH);
+        System.out.println("1 Yard == 36 Inches: " +
+                new QuantityLength(1.0, LengthUnit.YARD)
+                        .equals(new QuantityLength(36.0, LengthUnit.INCH))); // true
 
-        System.out.println("1 ft == 12 inch: " + q1.equals(q2)); // true
-        System.out.println("1 inch == 1 inch: " + q3.equals(q4)); // true
+        System.out.println("2 Yards == 2 Yards: " +
+                new QuantityLength(2.0, LengthUnit.YARD)
+                        .equals(new QuantityLength(2.0, LengthUnit.YARD))); // true
 
-        QuantityLength q5 = new QuantityLength(2.0, LengthUnit.FEET);
-        System.out.println("1 ft == 2 ft: " + q1.equals(q5)); // false
+        System.out.println("2 CM == 0.393701 Inch: " +
+                new QuantityLength(2.0, LengthUnit.CENTIMETER)
+                        .equals(new QuantityLength(0.393701, LengthUnit.INCH))); // true
+
+        System.out.println("1 CM == 1 CM: " +
+                new QuantityLength(1.0, LengthUnit.CENTIMETER)
+                        .equals(new QuantityLength(1.0, LengthUnit.CENTIMETER))); // true
     }
 }
