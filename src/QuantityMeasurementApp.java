@@ -37,12 +37,12 @@ public class QuantityMeasurementApp {
             this.unit = unit;
         }
 
-        // Convert to base unit (FEET)
+        // ---------------- BASE CONVERSION ----------------
         private double toFeet() {
             return value * unit.getFactor();
         }
 
-        // ---------------- UC5: CONVERSION ----------------
+        // ---------------- UC5: CONVERT ----------------
         public static double convert(double value, LengthUnit from, LengthUnit to) {
 
             if (!Double.isFinite(value) || from == null || to == null) {
@@ -53,19 +53,26 @@ public class QuantityMeasurementApp {
             return inFeet / to.getFactor();
         }
 
-        // ---------------- UC6: ADDITION ----------------
+        // ---------------- UC6: ADD (DEFAULT UNIT = FIRST OPERAND) ----------------
         public static QuantityLength add(QuantityLength q1, QuantityLength q2) {
+            return add(q1, q2, q1.unit);
+        }
 
-            if (q1 == null || q2 == null) {
-                throw new IllegalArgumentException("Null operand not allowed");
+        // ---------------- UC7: ADD WITH EXPLICIT TARGET UNIT ----------------
+        public static QuantityLength add(
+                QuantityLength q1,
+                QuantityLength q2,
+                LengthUnit targetUnit) {
+
+            if (q1 == null || q2 == null || targetUnit == null) {
+                throw new IllegalArgumentException("Null input not allowed");
             }
 
             double sumInFeet = q1.toFeet() + q2.toFeet();
 
-            // Result in unit of FIRST operand
-            double resultValue = sumInFeet / q1.unit.getFactor();
+            double resultValue = sumInFeet / targetUnit.getFactor();
 
-            return new QuantityLength(resultValue, q1.unit);
+            return new QuantityLength(resultValue, targetUnit);
         }
 
         // ---------------- EQUALITY ----------------
@@ -93,32 +100,44 @@ public class QuantityMeasurementApp {
 
     // ---------------- DEMO METHODS ----------------
     public static QuantityLength add(
-            QuantityLength q1, QuantityLength q2) {
+            QuantityLength q1,
+            QuantityLength q2,
+            LengthUnit targetUnit) {
 
-        return QuantityLength.add(q1, q2);
+        return QuantityLength.add(q1, q2, targetUnit);
     }
 
     // ---------------- MAIN ----------------
     public static void main(String[] args) {
 
-        System.out.println("1 FEET + 2 FEET = " +
+        System.out.println("1 FEET + 12 INCH (FEET) = " +
                 add(new QuantityLength(1.0, LengthUnit.FEET),
-                        new QuantityLength(2.0, LengthUnit.FEET)));
+                        new QuantityLength(12.0, LengthUnit.INCH),
+                        LengthUnit.FEET));
 
-        System.out.println("1 FEET + 12 INCH = " +
+        System.out.println("1 FEET + 12 INCH (INCH) = " +
                 add(new QuantityLength(1.0, LengthUnit.FEET),
-                        new QuantityLength(12.0, LengthUnit.INCH)));
+                        new QuantityLength(12.0, LengthUnit.INCH),
+                        LengthUnit.INCH));
 
-        System.out.println("12 INCH + 1 FEET = " +
-                add(new QuantityLength(12.0, LengthUnit.INCH),
-                        new QuantityLength(1.0, LengthUnit.FEET)));
+        System.out.println("1 FEET + 12 INCH (YARD) = " +
+                add(new QuantityLength(1.0, LengthUnit.FEET),
+                        new QuantityLength(12.0, LengthUnit.INCH),
+                        LengthUnit.YARD));
 
-        System.out.println("1 YARD + 3 FEET = " +
+        System.out.println("1 YARD + 3 FEET (YARD) = " +
                 add(new QuantityLength(1.0, LengthUnit.YARD),
-                        new QuantityLength(3.0, LengthUnit.FEET)));
+                        new QuantityLength(3.0, LengthUnit.FEET),
+                        LengthUnit.YARD));
 
-        System.out.println("5 FEET + (-2 FEET) = " +
+        System.out.println("36 INCH + 1 YARD (FEET) = " +
+                add(new QuantityLength(36.0, LengthUnit.INCH),
+                        new QuantityLength(1.0, LengthUnit.YARD),
+                        LengthUnit.FEET));
+
+        System.out.println("5 FEET + (-2 FEET) (INCH) = " +
                 add(new QuantityLength(5.0, LengthUnit.FEET),
-                        new QuantityLength(-2.0, LengthUnit.FEET)));
+                        new QuantityLength(-2.0, LengthUnit.FEET),
+                        LengthUnit.INCH));
     }
 }
